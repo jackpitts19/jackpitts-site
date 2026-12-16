@@ -1,0 +1,17 @@
+{
+  "name": "jackpitts-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "test": "node --test tools/*.test.mjs",
+    "snapshot": "node tools/snapshot.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "sanitize-html": "^2.18.2"
+  }
+}

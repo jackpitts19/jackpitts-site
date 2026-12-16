@@ -1,0 +1,53 @@
+# Keeps the saved archive current and checks that the live site is showing the newest essay.
+# The site reads Substack by itself. This is the safety net, and a failure here emails the repo owner.
+name: Writing archive and freshness check
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the refreshed archive
+  actions: write    # keep this schedule switched on (GitHub pauses idle ones after 60 days)
+
+concurrency: writing
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Save new essays and episodes
+        id: archive
+        continue-on-error: true
+        run: npm run snapshot
+      - name: Commit the archive if it changed
+        if: steps.archive.outcome == 'success'
+        run: |
+          git diff --quiet -- content && exit 0
+          npm test
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh the writing archive' -- content
+          git pull --rebase
+          git push
+      - name: Check the live site
+        if: always()
+        run: node tools/check-live.mjs
+      - name: Keep the schedule on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/writing.yml/enable"
+      - name: Report an archive that could not be refreshed
+        if: always() && steps.archive.outcome == 'failure'
+        run: |
+          echo '::error::The feeds could not be read from GitHub, so the archive was left as it was.'
+          exit 1

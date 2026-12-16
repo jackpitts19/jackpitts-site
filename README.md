@@ -1,31 +1,32 @@
-# Jack Pitts. Personal Site
+# thejackpitts.com
 
-Personal website for Jack Pitts: Salt Creek Advisory first, then his story, two podcasts, writing, and HelmIQ.
+Jack Pitts' personal site. No framework: pages are rendered by small Vercel functions from templates in `lib/render/`.
 
-## Structure
+    npm install
+    npm run dev        # http://localhost:8765
+    npm test
+    npm run snapshot   # refresh the saved copy of the essays and episodes
 
-- `index.html` is the homepage. Seven chapters (`#/road`, `#/firm`, `#/show`, `#/writing`, `#/machine`, `#/contact`), inline CSS and JS, no build step. All chapter text is in the HTML, so it works without JavaScript.
-- `blog/` is hidden (noindex, not linked, not in the sitemap) but every post still loads at its old URL. Writing now lives on Substack.
-- `privacy.html` and `disclosures.html` are linked from every footer.
-- `assets/` holds images, `blog.css`, and the favicon.
-- `tools/` and `docs/` are internal and excluded from the deploy by `.vercelignore`.
+## Where things are
 
-## Refresh the "Latest on Substack" list
+| To change | Edit |
+| --- | --- |
+| The story, cities and sale steps | `lib/render/story.mjs` |
+| The rest of the homepage | `lib/render/home.mjs` |
+| The writing pages | `lib/render/essays.mjs` |
+| Feeds, podcast links | `lib/config.mjs` |
+| Styles, animation | `public/assets/site.css`, `public/assets/js/` |
+| Privacy, disclosures, 404, older posts | `public/` |
 
-```
-node tools/substack-snapshot.mjs
-```
+## How essays get here
 
-It reads https://thejackpitts.substack.com/feed and rewrites only the block between the `substack:start` and `substack:end` markers in `index.html`. If the feed is down or empty, the page is left exactly as it was. Tests: `node --test tools/*.test.mjs` (the Substack script plus a site check that guards links, structured data, the CSP, hidden blog, and private calendar links).
+Publish on Substack. That's it. The site reads the Substack feed when a page is requested and keeps the result for about five minutes, so a new post shows up by itself.
 
-## Run locally
+If Substack can't be reached, the site serves `content/*.json`, the last saved copy. `/api/health` says whether the feeds are being read live (200) or not (503). `.github/workflows/writing.yml` refreshes the saved copy every six hours, checks that the live site shows the newest essay, and fails if it doesn't, which makes GitHub email the repo owner.
 
-```
-python3 -m http.server 8765
-```
+Essays are readable here, and their canonical link points to the Substack original.
 
-Then open http://localhost:8765/ (opening the file directly also works, but root-relative links like `/blog/` need a server).
+## Credits
 
-## Deploy
-
-Vercel, from `main`. `vercel.json` handles the www-to-apex and `/index.html` redirects, security headers (strict CSP: no inline scripts, so page JS lives in `assets/home.js` and `assets/year.js`), and font caching.
+Map: Natural Earth and US Census shapes; rivers from the USGS National Hydrography Dataset (public domain), built with `tools/build-map.mjs`.
+Creek photo: "Salt Creek north from IPP Main Stem" by AlphaBeta135, CC BY 4.0, cropped. The credit on the page has to stay with the photo.
