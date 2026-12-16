@@ -8,6 +8,8 @@
     { "source": "/", "destination": "/api/page?view=home" },
     { "source": "/writing", "destination": "/api/page?view=writing" },
     { "source": "/writing/:slug", "destination": "/api/page?view=essay&slug=:slug" },
+    { "source": "/notes", "destination": "/api/page?view=notes" },
+    { "source": "/notes/:slug", "destination": "/api/page?view=note&slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/page?view=sitemap" },
     { "source": "/media/:sig/:w/:f/:id", "destination": "/api/media?sig=:sig&w=:w&f=:f&id=:id" }
   ],

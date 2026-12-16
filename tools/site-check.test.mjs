@@ -8,6 +8,8 @@ import { readArchive } from '../lib/content.mjs';
 import { SHOWS } from '../lib/config.mjs';
 import { homePage } from '../lib/render/home.mjs';
 import { writingPage, essayPage, notFoundPage } from '../lib/render/essays.mjs';
+import { notesPage, notePage } from '../lib/render/notes.mjs';
+import { NOTES } from '../lib/notes/index.mjs';
 import { sitemap } from '../lib/render/sitemap.mjs';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '../public');
@@ -22,10 +24,12 @@ const PAGES = {
   '/': homePage(CONTENT),
   '/writing': writingPage(CONTENT),
   ...Object.fromEntries(archive.essays.map(e => [`/writing/${e.slug}`, essayPage(CONTENT, e.slug)])),
+  '/notes': notesPage(),
+  ...Object.fromEntries(NOTES.map(n => [`/notes/${n.slug}`, notePage(n.slug)])),
   '/missing': notFoundPage(),
   ...Object.fromEntries(STATIC.map(f => [`/${f}`, readPublic(f)])),
 };
-const RENDERED = /^\/(?:$|writing(?:\/[a-z0-9-]+)?$|media\/)/;
+const RENDERED = /^\/(?:$|(?:writing|notes)(?:\/[a-z0-9-]+)?$|media\/)/;
 const FORBIDDEN = ['helmiq', 'helmiq.net/book/', 'calendar.app.google', 'calendar.google.com', 'beehiiv', 'luma.com', 'tiktok.com', 'fonts.googleapis.com', 'substackcdn.com'];
 
 function isServed(page, href) {
@@ -87,6 +91,23 @@ test('indexable pages are in the sitemap, older posts and essay copies are not',
   for (const path of ['/', '/writing', '/privacy.html', '/disclosures.html']) assert.ok(xml.includes(`<loc>https://thejackpitts.com${path}</loc>`), path);
   assert.doesNotMatch(xml, /\/blog\/|\/writing\//);
   for (const f of STATIC.filter(f => f.startsWith('blog/'))) assert.match(readPublic(f), /name="robots" content="noindex, follow"/, f);
+});
+
+test('notes are indexable at their own address, in the sitemap, and out of the main menu', () => {
+  const xml = sitemap(CONTENT);
+  for (const { slug } of NOTES) {
+    const html = PAGES[`/notes/${slug}`];
+    assert.ok(html.includes(`<link rel="canonical" href="https://thejackpitts.com/notes/${slug}">`), slug);
+    assert.match(html, /name="robots" content="index, follow/);
+    assert.ok(xml.includes(`/notes/${slug}</loc>`), slug);
+  }
+  assert.equal(notePage('nope'), null);
+  assert.doesNotMatch(PAGES['/'].match(/<nav class="menu"[\s\S]*?<\/nav>/)[0], /\/notes/);
+  assert.match(PAGES['/'].match(/<footer[\s\S]*?<\/footer>/)[0], /href="\/notes"/);
+});
+
+test('every row of a note has a cell for every column', () => {
+  for (const note of NOTES) for (const { items } of note.groups) for (const item of items) assert.equal(item.cells.length + 1, note.columns.length, item.name);
 });
 
 test('the creek photo keeps its credit and licence', () => {

@@ -3,6 +3,7 @@
 import { getContent } from '../lib/content.mjs';
 import { homePage } from '../lib/render/home.mjs';
 import { writingPage, essayPage, notFoundPage } from '../lib/render/essays.mjs';
+import { notesPage, notePage } from '../lib/render/notes.mjs';
 import { sitemap } from '../lib/render/sitemap.mjs';
 
 const FRESH = 'public, max-age=0, s-maxage=300, stale-while-revalidate=600, stale-if-error=2592000';
@@ -13,6 +14,8 @@ function render(view, slug, content) {
   if (view === 'home') return { type: HTML, body: homePage(content) };
   if (view === 'writing') return { type: HTML, body: writingPage(content) };
   if (view === 'sitemap') return { type: 'application/xml; charset=utf-8', body: sitemap(content) };
+  if (view === 'notes') return { type: HTML, body: notesPage() };
+  if (view === 'note') return { type: HTML, body: notePage(slug) };
   if (view === 'essay') return { type: HTML, body: essayPage(content, slug) };
   return { type: HTML, body: null };
 }
