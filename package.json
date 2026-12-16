@@ -7,11 +7,14 @@
   },
   "scripts": {
     "dev": "node tools/dev-server.mjs",
-    "test": "node --test tools/*.test.mjs",
+    "test": "node --no-experimental-require-module --test tools/*.test.mjs",
     "snapshot": "node tools/snapshot.mjs"
   },
   "dependencies": {
     "fast-xml-parser": "^5.12.1",
     "sanitize-html": "^2.18.2"
+  },
+  "overrides": {
+    "htmlparser2": "^10.0.0"
   }
 }
