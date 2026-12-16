@@ -49,5 +49,5 @@ jobs:
       - name: Report an archive that could not be refreshed
         if: always() && steps.archive.outcome == 'failure'
         run: |
-          echo '::error::The feeds could not be read from GitHub, so the archive was left as it was.'
+          echo '::error::The saved copies could not be refreshed from the site, so they were left as they were.'
           exit 1
