@@ -1,0 +1,37 @@
+/* Legal pages, the 404 page and the older posts. Same tokens as site.css, much smaller. */
+@font-face{font-family:'Display';font-weight:300 600;font-display:swap;src:url('/assets/fonts/source-serif-4-display.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter-var.woff2') format('woff2')}
+:root{--sky:#b9ddf0;--navy:#14284a;--ink:#0f1c30;--slate:#4a5a70;--red:#c4162a;--line:#d3e1ea;--display:'Display',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;color:var(--ink);font:400 1.0625rem/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;border-bottom:3rem solid var(--sky)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+.blog-nav{padding:1.6rem 0}
+.blog-nav a{font:500 1.3rem/1 var(--display);text-decoration:none}
+.post-head{position:relative;padding:clamp(4.5rem,12vh,7rem) 0 2rem}
+.post-head::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:2.5rem;translate:-50% 0;background:var(--sky)}
+html{overflow-x:clip}
+.stamp,.post-list .p-date{color:var(--slate);font-size:.9375rem}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.post-head h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-top:.6rem}
+.post-body p{margin-bottom:1.1em}
+.post-body h2{font-size:1.75rem;margin:2.2em 0 .6em}
+.post-body ul{margin:0 0 1.1em 1.2em}
+.post-body li{margin-bottom:.5em}
+.byline{margin-top:2rem}
+.byline .sig-close{color:var(--slate)}
+.byline .sig-name{font:400 1.9rem/1.2 var(--display)}
+.author-box{margin:2rem 0;padding-top:1.25rem;border-top:1px solid var(--line)}
+.related .r-label{font-size:1.5rem;margin:2rem 0 1rem}
+.related ul,.post-list{list-style:none}
+.related li,.post-list li{border-top:1px solid var(--line)}
+.related a,.post-list a{display:block;padding:1.2rem 0;text-decoration:none}
+.related h3,.post-list h2{font-size:1.5rem;margin:.2rem 0 .3rem}
+.related p,.post-list p{color:var(--slate)}
+.blog-foot{border-top:1px solid var(--line);margin-top:4rem;padding:2rem 0;font-size:.9375rem}
+.blog-foot .wrap,.blog-foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
+.blog-foot .wrap{justify-content:space-between}
+.blog-foot a{text-decoration:none}
+@media print{.blog-nav,.blog-foot,.related{display:none}}

@@ -1,3 +1,4 @@
 .vercel
 .superpowers/
 .gstack/
+node_modules/

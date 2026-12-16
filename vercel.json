@@ -1,106 +1,38 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "functions": { "api/*.mjs": { "includeFiles": "content/**", "maxDuration": 20 } },
+  "rewrites": [
+    { "source": "/", "destination": "/api/page?view=home" },
+    { "source": "/writing", "destination": "/api/page?view=writing" },
+    { "source": "/writing/:slug", "destination": "/api/page?view=essay&slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/page?view=sitemap" },
+    { "source": "/media/:sig/:w/:f/:id", "destination": "/api/media?sig=:sig&w=:w&f=:f&id=:id" }
+  ],
   "redirects": [
-    {
-      "source": "/index.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.thejackpitts.com"
-        }
-      ],
-      "destination": "https://thejackpitts.com/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/index.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.thejackpitts.com"
-        }
-      ],
-      "destination": "https://thejackpitts.com/blog/",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.thejackpitts.com"
-        }
-      ],
-      "destination": "https://thejackpitts.com/$1",
-      "permanent": true
-    },
-    {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/index.html",
-      "destination": "/blog/",
-      "permanent": true
-    }
+    { "source": "/index.html", "has": [{ "type": "host", "value": "www.thejackpitts.com" }], "destination": "https://thejackpitts.com/", "permanent": true },
+    { "source": "/blog/index.html", "has": [{ "type": "host", "value": "www.thejackpitts.com" }], "destination": "https://thejackpitts.com/blog/", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.thejackpitts.com" }], "destination": "https://thejackpitts.com/$1", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/writing/", "destination": "/writing", "permanent": true },
+    { "source": "/blog/index.html", "destination": "/blog/", "permanent": true }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https://*.riverside.com https://*.riverside.fm; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
       ]
     },
-    {
-      "source": "/assets/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)\\.(webp|jpg|png|svg)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/blog/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    }
+    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/assets/(.*)\\.(webp|jpg|png|svg|json)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] },
+    { "source": "/blog/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] }
   ]
 }

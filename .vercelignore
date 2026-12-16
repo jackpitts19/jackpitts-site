@@ -1,4 +1,5 @@
 # Keep internal files out of the public deploy.
 docs/
 tools/
+.github/
 README.md
