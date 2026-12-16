@@ -304,6 +304,25 @@ section[id]{scroll-margin-top:0} /* sections fill the screen and carry their own
 .progress .star{position:absolute;top:-.36rem;left:calc(var(--read,0)*100%);translate:-50% 0;rotate:calc(var(--read,0)*720deg);font-size:1.1rem}
 @media(max-width:820px){.essay-head{grid-template-columns:1fr;padding-top:6rem}.essay-cover{justify-self:start}.essay-body{font-size:1.2rem}.next{grid-template-columns:1fr}.next-older{grid-column:1;border-left:0;border-top:1px solid var(--line)}}
 
+/* ------------------------------------------------------------------- notes */
+.note .essay-head{grid-template-columns:minmax(0,40rem);padding-inline:1.5rem}
+.note .essay-body{margin-top:clamp(2rem,6vh,3.5rem)}
+.note .essay-head h1{font-size:clamp(2.5rem,5vw,4.6rem)}
+.note-by{color:var(--slate)}
+.note-table{overflow-x:auto;font:400 1rem/1.45 var(--sans)}
+.note-table table{width:100%;border-collapse:collapse;text-align:left}
+.note-table th,.note-table td{padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.note-table thead th{font-weight:500;color:var(--slate);border-bottom:2px solid var(--navy)}
+.note-table tbody th{font-weight:600}
+.note .essay-body{padding-bottom:clamp(4rem,12vh,8rem)}
+.note-list li{border-top:1px solid var(--line)}
+.note-list li:last-child{border-bottom:1px solid var(--line)}
+.note-list a{display:block;padding:clamp(1.5rem,4vh,2.5rem) 0;text-decoration:none}
+.note-list h2{font-size:clamp(1.7rem,3vw,2.6rem)}
+.note-list a:hover h2{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.15em}
+.note-list p{margin-top:.6rem;max-width:44rem;color:var(--slate)}
+@media(max-width:620px){.note-table table{min-width:34rem}}
+
 /* ----------------------------------------------------------------- contact */
 .contact{background:var(--sky);color:var(--ink);padding:clamp(5rem,15vh,10rem) var(--gutter) clamp(4rem,10vh,7rem)}
 .contact h2{font-size:clamp(4rem,12vw,12rem);line-height:.86;letter-spacing:-.045em;color:var(--navy)}
